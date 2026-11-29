@@ -3,25 +3,25 @@
   "owner": "N6REJ",
   "repo": "Bears-Low-Arrows",
   "visibility": "public",
-  "generatedAt": "2026-11-28T05:27:32.083Z",
+  "generatedAt": "2026-11-29T04:31:43.880Z",
   "stats": {
     "total": 15,
-    "day": 15,
-    "week": 15,
-    "month": 15,
-    "year": 15
+    "day": 0,
+    "week": 0,
+    "month": 0,
+    "year": 0
   },
   "partial": {
-    "day": true,
+    "day": false,
     "week": true,
     "month": true,
     "year": true
   },
   "periods": {
     "day": {
-      "start": "2026-11-28",
-      "end": "2026-11-28",
-      "label": "2026-11-28"
+      "start": "2026-11-29",
+      "end": "2026-11-29",
+      "label": "2026-11-29"
     },
     "week": {
       "start": "2026-11-23",
@@ -41,11 +41,12 @@
   },
   "snapshots": {
     "windowDays": 365,
-    "count": 1,
+    "count": 2,
     "firstDate": "2026-11-28",
-    "lastDate": "2026-11-28",
+    "lastDate": "2026-11-29",
     "series": {
-      "2026-11-28": 15
+      "2026-11-28": 15,
+      "2026-11-29": 15
     }
   },
   "profile": {
