@@ -42,7 +42,7 @@ Charts are generated on the first run. Customize them freely; only the data tabl
 |---|---|
 | Total | 22 |
 | Day | 0 |
-| Week | 2 |
+| Week | 0 |
 | Month | 7 |
 | Year | 7 (partial) |
 
@@ -51,11 +51,11 @@ Charts are generated on the first run. Customize them freely; only the data tabl
 | Repository | `N6REJ/Bears-Low-Arrows` |
 | CurseForge mod id | `1834026` |
 | Update mode | daily |
-| Period | week `2026-W50`, month `Dec 2026`, year `2026` |
+| Period | week `2026-W51`, month `Dec 2026`, year `2026` |
 | Window | 365 days |
-| Snapshots | 16 |
+| Snapshots | 17 |
 | Partial | year |
-| Generated at | `2026-12-13T10:44:24.568Z` |
+| Generated at | `2026-12-14T11:30:09.106Z` |
 
 Source data: [`stats/downloads.json`](https://raw.githubusercontent.com/N6REJ/Bears-Low-Arrows/main/stats/downloads.json)
 
