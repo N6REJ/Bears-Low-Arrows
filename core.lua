@@ -94,6 +94,8 @@ local AMMO_SUBCLASSES = { [1] = true, [2] = true, [3] = true }
 local QUIVER_CLASS = 11
 local RANGED_SLOT = INVSLOT_RANGED or 18
 local AMMO_SLOT = INVSLOT_AMMO or 0
+local REMINDER_SOUND_DELAY = 1
+local ZONE_QUIET_SECONDS = 4
 
 local function GetItemClass(itemID)
     local getInstant = (C_Item and C_Item.GetItemInfoInstant) or GetItemInfoInstant
@@ -321,12 +323,36 @@ function addon:IsLow()
     return count < self.db.threshold
 end
 
+function addon:IsZoneQuiet()
+    return (self.soundMutedUntil or 0) > GetTime()
+end
+
+function addon:CancelReminderSound()
+    if self.soundTimer then
+        self.soundTimer:Cancel()
+        self.soundTimer = nil
+    end
+end
+
+function addon:ScheduleReminderSound()
+    self:CancelReminderSound()
+    self.soundTimer = C_Timer.NewTimer(REMINDER_SOUND_DELAY, function()
+        addon.soundTimer = nil
+        if not addon:IsZoneQuiet() and addon:IsLow() then
+            addon:PlayAlertSound()
+        end
+    end)
+end
+
 function addon:Check()
     if not self.db then
         return
     end
     if self:IsLow() then
         if not self.cycleTimer then
+            if self:IsZoneQuiet() then
+                return
+            end
             self:Remind()
         end
     elseif self.cycleTimer then
@@ -343,7 +369,7 @@ function addon:Remind()
         return
     end
     self:ShowAlertFor(self.db.duration)
-    self:PlayAlertSound()
+    self:ScheduleReminderSound()
     local db = self.db
     self.cycleTimer = C_Timer.NewTimer(db.duration + db.delay, function()
         self:Remind()
@@ -359,10 +385,22 @@ function addon:StopReminders()
         self.hideTimer:Cancel()
         self.hideTimer = nil
     end
+    self:CancelReminderSound()
     self:HideAlert()
 end
 
+function addon:OnZoneChange()
+    self.soundMutedUntil = GetTime() + ZONE_QUIET_SECONDS
+    self:CancelReminderSound()
+    C_Timer.After(ZONE_QUIET_SECONDS + 0.25, function()
+        if addon.db then
+            addon:Check()
+        end
+    end)
+end
+
 function addon:Test()
+    self:CancelReminderSound()
     self:ShowAlertFor(self.db.duration)
     self:PlayAlertSound()
 end
@@ -370,6 +408,9 @@ end
 frame:RegisterEvent("ADDON_LOADED")
 frame:RegisterEvent("PLAYER_LOGIN")
 frame:RegisterEvent("PLAYER_ENTERING_WORLD")
+frame:RegisterEvent("ZONE_CHANGED")
+frame:RegisterEvent("ZONE_CHANGED_INDOORS")
+frame:RegisterEvent("ZONE_CHANGED_NEW_AREA")
 frame:RegisterEvent("PLAYER_EQUIPMENT_CHANGED")
 frame:RegisterEvent("UNIT_INVENTORY_CHANGED")
 frame:RegisterEvent("BAG_UPDATE_DELAYED")
@@ -381,10 +422,16 @@ frame:SetScript("OnEvent", function(self, event, arg1)
     elseif event == "PLAYER_LOGIN" then
         addon:InitOptions()
         addon:InitMinimap()
+        addon.soundMutedUntil = GetTime() + ZONE_QUIET_SECONDS
         C_Timer.NewTicker(2, function()
             addon:Check()
         end)
         addon:Check()
+    elseif event == "PLAYER_ENTERING_WORLD"
+        or event == "ZONE_CHANGED"
+        or event == "ZONE_CHANGED_INDOORS"
+        or event == "ZONE_CHANGED_NEW_AREA" then
+        addon:OnZoneChange()
     elseif event == "UNIT_INVENTORY_CHANGED" and arg1 ~= "player" then
         return
     else

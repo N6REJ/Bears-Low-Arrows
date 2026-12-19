@@ -22,6 +22,9 @@ all hunter ammo types (arrows, bullets, and bolts).
 - The message stays up for **Alert duration** seconds, then waits
   **Delay between alerts** seconds before showing again, as long as you are
   still below the threshold.
+- Reminder sounds are delayed slightly and are skipped during zone changes,
+  loading screens, and continent transitions. Manual sound tests still play
+  immediately.
 - Once you have enough arrows, the alert stops.
 
 ## Options
