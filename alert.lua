@@ -58,14 +58,9 @@ function addon:ShowAlert()
     if not text:SetFont(self:GetFontPath(self.db.font), self.db.fontSize, "THICKOUTLINE") then
         text:SetFont(STANDARD_TEXT_FONT, self.db.fontSize, "THICKOUTLINE")
     end
-    local count, quivers = self:ScanQuivers()
-    if quivers > 0 and count == 0 then
-        text:SetText("RELOAD YOUR QUIVER")
-        text:SetTextColor(unpack(self.db.reloadColor))
-    else
-        text:SetText("LOW AMMO: " .. count)
-        text:SetTextColor(unpack(self.db.lowColor))
-    end
+    local message, color = self:GetAlertMessage()
+    text:SetText(message)
+    text:SetTextColor(unpack(color))
     alert:Show()
 end
 

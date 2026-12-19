@@ -92,6 +92,8 @@ end
 local AMMO_CLASS = 6
 local AMMO_SUBCLASSES = { [1] = true, [2] = true, [3] = true }
 local QUIVER_CLASS = 11
+local RANGED_SLOT = INVSLOT_RANGED or 18
+local AMMO_SLOT = INVSLOT_AMMO or 0
 
 local function GetItemClass(itemID)
     local getInstant = (C_Item and C_Item.GetItemInfoInstant) or GetItemInfoInstant
@@ -129,12 +131,194 @@ function addon:ScanQuivers()
     return total, quivers
 end
 
+function addon:GetRangedWeapon()
+    local itemID = GetInventoryItemID and GetInventoryItemID("player", RANGED_SLOT)
+    if not itemID then
+        return nil
+    end
+
+    local getItemInfoInstant = (C_Item and C_Item.GetItemInfoInstant) or GetItemInfoInstant
+    if not getItemInfoInstant then
+        return nil
+    end
+
+    local _, _, _, equipLoc, _, classID, subclassID = getItemInfoInstant(itemID)
+    if equipLoc == "INVTYPE_THROWN" then
+        return nil
+    end
+
+    local isRangedWeapon = equipLoc == "INVTYPE_RANGED" or equipLoc == "INVTYPE_RANGEDRIGHT"
+    local subclasses = Enum and Enum.ItemWeaponSubclass or {}
+    if not isRangedWeapon and Enum and Enum.ItemClass and Enum.ItemClass.Weapon and classID == Enum.ItemClass.Weapon then
+        isRangedWeapon = subclassID == subclasses.Bows
+            or subclassID == subclasses.Guns
+            or subclassID == subclasses.Crossbow
+    end
+
+    if not isRangedWeapon then
+        return nil
+    end
+
+    return {
+        itemID = itemID,
+        equipLoc = equipLoc,
+        isGun = subclasses.Guns ~= nil and subclassID == subclasses.Guns,
+    }
+end
+
+function addon:GetEquippedAmmoInfo()
+    local itemID = GetInventoryItemID and GetInventoryItemID("player", AMMO_SLOT)
+    if not itemID then
+        return nil, nil
+    end
+
+    local getItemInfoInstant = (C_Item and C_Item.GetItemInfoInstant) or GetItemInfoInstant
+    if not getItemInfoInstant then
+        return itemID, nil
+    end
+
+    local _, _, _, _, _, classID, subclassID = getItemInfoInstant(itemID)
+    if classID ~= AMMO_CLASS then
+        return itemID, nil
+    end
+
+    return itemID, subclassID
+end
+
+function addon:GetEquippedAmmoCount()
+    if GetInventoryItemCount then
+        return GetInventoryItemCount("player", AMMO_SLOT) or 0
+    end
+
+    local itemID = GetInventoryItemID and GetInventoryItemID("player", AMMO_SLOT)
+    if not itemID then
+        return 0
+    end
+
+    local info = C_Item and C_Item.GetItemInfo and C_Item.GetItemInfo(itemID)
+    return (info and (info.stackCount or info.count)) or 1
+end
+
+function addon:GetBagAmmoSubclass()
+    local getSlots = C_Container and C_Container.GetContainerNumSlots
+    local getInfo = C_Container and C_Container.GetContainerItemInfo
+    local getItemInfoInstant = (C_Item and C_Item.GetItemInfoInstant) or GetItemInfoInstant
+    if not (getSlots and getInfo and getItemInfoInstant) then
+        return nil
+    end
+
+    for bag = 0, (NUM_BAG_SLOTS or 4) do
+        for slot = 1, getSlots(bag) or 0 do
+            local info = getInfo(bag, slot)
+            if info and info.itemID then
+                local _, _, _, _, _, classID, subclassID = getItemInfoInstant(info.itemID)
+                if classID == AMMO_CLASS and AMMO_SUBCLASSES[subclassID] then
+                    return subclassID
+                end
+            end
+        end
+    end
+
+    return nil
+end
+
+function addon:HasAnyAmmoInBags()
+    return self:GetBagAmmoSubclass() ~= nil
+end
+
 function addon:GetAmmoCount()
     return (self:ScanQuivers())
 end
 
+function addon:GetAmmoNoun()
+    local weapon = self:GetRangedWeapon()
+    if weapon then
+        if weapon.isGun then
+            return "Bullets"
+        end
+        return "Arrows"
+    end
+
+    local _, equippedSubclass = self:GetEquippedAmmoInfo()
+    if equippedSubclass == 3 then
+        return "Bullets"
+    end
+    if equippedSubclass == 2 then
+        return "Arrows"
+    end
+
+    local bagSubclass = self:GetBagAmmoSubclass()
+    if bagSubclass == 3 then
+        return "Bullets"
+    end
+
+    return "Arrows"
+end
+
+function addon:IsMissingEquippedAmmo()
+    if not (self.db.enabled and self:IsHunter()) then
+        return nil
+    end
+
+    local weapon = self:GetRangedWeapon()
+    if not weapon then
+        return nil
+    end
+
+    if self:GetEquippedAmmoCount() > 0 then
+        return nil
+    end
+
+    if not self:HasAnyAmmoInBags() then
+        return nil
+    end
+
+    return "Equip " .. self:GetAmmoNoun()
+end
+
+function addon:GetAlertMessage()
+    local count, quivers = self:ScanQuivers()
+    local equipped = self:GetEquippedAmmoCount()
+    local noun = self:GetAmmoNoun()
+    local hasBagAmmo = self:HasAnyAmmoInBags()
+
+    if count == 0 and equipped == 0 and not hasBagAmmo then
+        return "Buy " .. noun, self.db.reloadColor
+    end
+
+    if quivers > 0 and count == 0 and (hasBagAmmo or equipped > 0) then
+        local weapon = self:GetRangedWeapon()
+        if weapon and weapon.isGun then
+            return "RELOAD YOUR AMMO POUCH", self.db.reloadColor
+        end
+        return "RELOAD YOUR QUIVER", self.db.reloadColor
+    end
+
+    local missingAmmo = self:IsMissingEquippedAmmo()
+    if missingAmmo then
+        return missingAmmo, self.db.reloadColor
+    end
+
+    local displayCount = count
+    if count == 0 and equipped > 0 then
+        displayCount = equipped
+    end
+
+    return "LOW " .. string.upper(noun) .. ": " .. displayCount, self.db.lowColor
+end
+
 function addon:IsLow()
-    return self.db.enabled and self:IsHunter() and self:GetAmmoCount() < self.db.threshold
+    if not (self.db.enabled and self:IsHunter()) then
+        return false
+    end
+    if self:IsMissingEquippedAmmo() then
+        return true
+    end
+    local count = self:GetAmmoCount()
+    if count == 0 then
+        return true
+    end
+    return count < self.db.threshold
 end
 
 function addon:Check()

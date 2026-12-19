@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- feat: if a bow, crossbow, or gun is equipped but the ammo slot is empty, the alert shows "Equip Arrows" for bows/crossbows or "Equip Bullets" for guns only when ammo is still available in bags/quivers.
+- feat: if there is no ammo in quivers/ammo pouches, the ammo slot, or bags, the alert shows "Buy Arrows" or "Buy Bullets".
+- fix: empty quiver/pouch prompt now says "RELOAD YOUR QUIVER" for bows/crossbows and "RELOAD YOUR AMMO POUCH" for guns.
+- feat: the low-ammo alert text now matches weapon type ("LOW ARROWS" for bows/crossbows, "LOW BULLETS" for guns).
 - fix: "Test alert" and "Flash text" now stay up for the selected alert duration. The periodic check was hiding them within a few seconds when ammo was above the threshold.
 - fix: "Test sound" now falls back to the default raid warning sound if the selected sound file can't be played, and reports the failure in chat if no fallback is available.
 - fix: fixed a load error ("attempt to index upvalue 'soundList'") when the options window was initialized

@@ -10,10 +10,15 @@ all hunter ammo types (arrows, bullets, and bolts).
 - Only active for hunters, and only while alerts are enabled.
 - The ammo count includes only arrows, bullets, and bolts inside your equipped
   quivers and ammo pouches. Loose ammo in other bags is not counted.
-- If a quiver or ammo pouch is equipped but empty, the alert reads
-  "RELOAD YOUR QUIVER" instead of "LOW AMMO".
+- If a bow, crossbow, or gun is equipped, the ammo slot is empty, and you still
+  have arrows/bullets in your bags or quiver, the alert reads "Equip Arrows"
+  (bows/crossbows) or "Equip Bullets" (guns).
+- If there is no ammo in your quivers/ammo pouches, no ammo equipped in the
+  ammo slot, and no ammo in your bags, the alert reads "Buy Arrows" or
+  "Buy Bullets".
 - When the total drops below the **Alert below** threshold, a
-  large red "LOW AMMO" message appears in the center of the screen.
+  large "LOW ARROWS" (bows/crossbows) or "LOW BULLETS" (guns) message appears in
+  the center of the screen.
 - The message stays up for **Alert duration** seconds, then waits
   **Delay between alerts** seconds before showing again, as long as you are
   still below the threshold.
@@ -33,7 +38,7 @@ Open the options window with `/arrows` or `/bla`.
 | Play alert sound | Play a sound each time the alert appears. | on |
 | Sound | Click to open a scrollable list (mouse wheel or scrollbar) of built-in sounds (Raid Warning, Level Up, Ready Check, Map Ping, Alarm Clock) plus any sound registered with LibSharedMedia-3.0. Click a sound to select it. | Raid Warning |
 | Low ammo text | Color of the "LOW AMMO" text. Click the swatch to open the color wheel. | red |
-| Reload quiver text | Color of the "RELOAD YOUR QUIVER" text. Click the swatch to open the color wheel. | gold |
+| Reload quiver text | Color of the "RELOAD YOUR QUIVER" / "RELOAD YOUR AMMO POUCH" text. Click the swatch to open the color wheel. | gold |
 | Enable alerts | on/off | on |
 | Unlock alert position | On: the alert shows a preview and can be dragged. Off: the alert is click-through. Closing the options window locks it again. | off |
 | Reset position | Moves the alert back to the top center of the screen. | - |
