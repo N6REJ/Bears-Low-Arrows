@@ -40,11 +40,11 @@ Charts are generated on the first run. Customize them freely; only the data tabl
 
 | Metric | Value |
 |---|---|
-| Total | 48 |
-| Day | 2 |
-| Week | 2 |
-| Month | 33 |
-| Year | 33 (partial) |
+| Total | 49 |
+| Day | 1 |
+| Week | 3 |
+| Month | 34 |
+| Year | 34 (partial) |
 
 | Field | Value |
 |---|---|
@@ -53,9 +53,9 @@ Charts are generated on the first run. Customize them freely; only the data tabl
 | Update mode | daily |
 | Period | week `2026-W52`, month `Dec 2026`, year `2026` |
 | Window | 365 days |
-| Snapshots | 24 |
+| Snapshots | 25 |
 | Partial | year |
-| Generated at | `2026-12-22T04:48:28.918Z` |
+| Generated at | `2026-12-23T03:58:16.792Z` |
 
 Source data: [`stats/downloads.json`](https://raw.githubusercontent.com/N6REJ/Bears-Low-Arrows/main/stats/downloads.json)
 
