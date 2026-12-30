@@ -53,9 +53,9 @@ Charts are generated on the first run. Customize them freely; only the data tabl
 | Update mode | daily |
 | Period | week `2026-W53`, month `Dec 2026`, year `2026` |
 | Window | 365 days |
-| Snapshots | 31 |
+| Snapshots | 32 |
 | Partial | year |
-| Generated at | `2026-12-29T05:14:58.856Z` |
+| Generated at | `2026-12-30T04:05:18.171Z` |
 
 Source data: [`stats/downloads.json`](https://raw.githubusercontent.com/N6REJ/Bears-Low-Arrows/main/stats/downloads.json)
 
