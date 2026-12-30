@@ -1,6 +1,6 @@
 # Bears Low Arrows
 
-## Unreleased
+## 2026.12.30
 
 - feat: if a bow, crossbow, or gun is equipped but the ammo slot is empty, the alert shows "Equip Arrows" for bows/crossbows or "Equip Bullets" for guns only when ammo is still available in bags/quivers.
 - feat: if there is no ammo in quivers/ammo pouches, the ammo slot, or bags, the alert shows "Buy Arrows" or "Buy Bullets".
