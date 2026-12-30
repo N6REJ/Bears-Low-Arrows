@@ -129,3 +129,9 @@ automatic `GITHUB_TOKEN`. The TOC includes `## X-Curse-Project-ID: 1834026`.
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## Support
+
+If you enjoy this addon, you can support development with a donation:
+
+[![Donate with PayPal](https://img.shields.io/badge/Donate-PayPal-blue?logo=paypal)](https://www.paypal.me/BearLeeAble)
