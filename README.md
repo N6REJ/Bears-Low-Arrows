@@ -1,6 +1,13 @@
 # Bears Low Arrows
 
-[![WoW Version](https://img.shields.io/badge/WoW-Forever%201.60.1-darkgreen)](https://worldofwarcraft.blizzard.com/) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT) [![GitHub](https://img.shields.io/badge/GitHub-Source-blue?logo=github)](https://github.com/N6REJ/Bears-Low-Arrows)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+![Size](https://img.shields.io/github/repo-size/N6REJ/Bears-Low-Arrows)
+[![Build Curse Release](https://github.com/N6REJ/Bears-Low-Arrows/actions/workflows/release.yml/badge.svg)](https://github.com/N6REJ/Bears-Low-Arrows/actions/workflows/release.yml)
+[![GitHub release](https://img.shields.io/github/release/N6REJ/Bears-Low-Arrows.svg)](https://GitHub.com/N6REJ/Bears-Low-Arrows/releases/)
+
+![Supports](https://img.shields.io/badge/Supports-Forever-0B68D7)
+![1.60.1](https://img.shields.io/badge/Ready_for-1.60.1-darkgreen)
+[![curse](https://img.shields.io/badge/Curseforge_Project_ID:-1834026-purple)](https://www.curseforge.com/wow/addons/bears-low-arrows)
 
 Shows a large on-screen alert when a hunter is running low on ammo. Works for
 all hunter ammo types (arrows, bullets, and bolts).
