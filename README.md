@@ -6,7 +6,6 @@
 [![GitHub release](https://img.shields.io/github/release/N6REJ/Bears-Low-Arrows.svg)](https://GitHub.com/N6REJ/Bears-Low-Arrows/releases/)
 
 ![Supports](https://img.shields.io/badge/Supports-Forever-0B68D7)
-![Ready for](https://img.shields.io/badge/Ready_for-Forever-darkgreen)
 [![curse](https://img.shields.io/badge/Curseforge_Project_ID:-1834026-purple)](https://www.curseforge.com/wow/addons/bears-low-arrows)
 
 Shows a large on-screen alert when a hunter is running low on ammo. Works for
